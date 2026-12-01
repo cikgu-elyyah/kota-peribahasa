@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kubu Naga: Misi Melarikan Diri 60 Peribahasa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-stone: #12101a;
+      --gold: #f5b942;
+      --parchment-border: #c5a365;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-stone);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(245, 158, 11, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(245, 158, 11, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.12) 0%, transparent 55%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 14px);
+      color: #f3f0e8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-fantasy {
+      font-family: 'Cinzel', serif;
+    }
+
+    .parchment-box {
+      background: linear-gradient(145deg, #fbf4e4 0%, #f1e0be 100%);
+      color: #2b1d12;
+      border: 3px solid var(--parchment-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 25px rgba(161, 112, 42, 0.22);
+    }
+
+    .stone-panel {
+      background: linear-gradient(180deg, rgba(35, 30, 52, 0.96) 0%, rgba(20, 17, 32, 0.98) 100%);
+      border: 2px solid rgba(245, 185, 66, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      25% { opacity: 1; transform: scale(1.06) rotate(-2deg); }
+      50% { opacity: 0.82; transform: scale(0.96) rotate(2deg); }
+      75% { opacity: 0.98; transform: scale(1.04) rotate(-1deg); }
+    }
+    .torch-glow {
+      animation: flicker 2.4s infinite ease-in-out;
+      filter: drop-shadow(0 0 12px rgba(251, 146, 60, 0.85));
+    }
+
+    @keyframes monsterFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .monster-idle {
+      animation: monsterFloat 2.6s infinite ease-in-out;
+    }
+
+    @keyframes monsterLunge {
+      0% { transform: translateX(0) scale(1); }
+      35% { transform: translateX(35px) scale(1.18); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    .animate-lunge { animation: monsterLunge 0.55s ease-out; }
+
+    @keyframes monsterHit {
+      0% { transform: translateX(0); filter: brightness(1); }
+      30% { transform: translateX(-22px) rotate(-6deg); filter: brightness(2.2) saturate(2); }
+      100% { transform: translateX(0); filter: brightness(1); }
+    }
+    .animate-hit { animation: monsterHit 0.5s ease-out; }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-0.5deg); }
+      40% { transform: translateX(8px) rotate(0.5deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .shake-screen { animation: screenShake 0.45s ease-in-out; }
+
+    @keyframes diceSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(360deg) scale(1.25); }
+      100% { transform: rotate(720deg) scale(1); }
+    }
+    .animate-dice { animation: diceSpin 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .rune-lit {
+      background: radial-gradient(circle, #38bdf8 0%, #0284c7 70%);
+      box-shadow: 0 0 12px #38bdf8, 0 0 22px rgba(56, 189, 248, 0.55);
+      border-color: #bae6fd;
+      color: #ffffff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      color: #1f1304;
+      border: 2px solid #fde68a;
+      box-shadow: 0 4px 0 #92400e, 0 8px 18px rgba(0,0,0,0.45);
+      transition: all 0.15s ease;
+    }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-gold:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #92400e; }
+
+    .btn-arcane {
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: 2px solid #93c5fd;
+      box-shadow: 0 4px 0 #1e3a8a, 0 6px 14px rgba(0,0,0,0.4);
+      transition: all 0.15s ease;
+    }
+    .btn-arcane:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+
+    .option-btn {
+      background: linear-gradient(180deg, #fffdf7 0%, #f3e5c8 100%);
+      color: #2c1e12;
+      border: 2px solid #c5a365;
+      box-shadow: 0 3px 0 #a37f42;
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border-color: #d97706;
+      transform: translateY(-1px);
+    }
+    .option-btn.correct-choice {
+      background: linear-gradient(180deg, #bbf7d0 0%, #4ade80 100%) !important;
+      border-color: #15803d !important;
+      color: #052e16 !important;
+      box-shadow: 0 3px 0 #166534 !important;
+    }
+    .option-btn.wrong-choice {
+      background: linear-gradient(180deg, #fecaca 0%, #f87171 100%) !important;
+      border-color: #b91c1c !important;
+      color: #450a0a !important;
+      box-shadow: 0 3px 0 #991b1b !important;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certificate-printable, #certificate-printable * { visibility: visible; }
+      #certificate-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 8px double #b87c18 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-stone-900">
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-[60] px-4 py-3 rounded-2xl stone-panel border-amber-400 text-amber-200 font-bold text-sm shadow-2xl flex items-center gap-2 max-w-xs">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg">Disimpan!</span>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 min-h-screen flex flex-col">
+
+    <!-- Top Utility Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl sm:text-3xl torch-glow" aria-hidden="true">🔥</span>
+        <div>
+          <h1 class="font-fantasy text-lg sm:text-2xl font-bold text-amber-400 tracking-wide leading-tight">
+            KUBU NAGA
+          </h1>
+          <p class="text-xs sm:text-sm text-amber-200/80 font-semibold">Misi Melarikan Diri 60 Peribahasa</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="btn-leaderboard-top" class="px-3 py-2 rounded-xl stone-panel text-amber-300 hover:text-amber-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          🏆 <span class="hidden sm:inline">Papan Pendahulu</span>
+        </button>
+        <button id="btn-sound-toggle" class="px-3 py-2 rounded-xl stone-panel text-stone-300 hover:text-amber-200 text-xs sm:text-sm font-bold flex items-center gap-1 cursor-pointer" title="Bunyi">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="btn-map" class="hidden px-3 py-2 rounded-xl stone-panel text-sky-300 hover:text-sky-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          🗺️ <span class="hidden sm:inline">Peta Penjara</span>
+        </button>
+        <button id="btn-glossary" class="hidden px-3 py-2 rounded-xl stone-panel text-emerald-300 hover:text-emerald-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          📖 <span class="hidden sm:inline">Buku Peribahasa</span>
+        </button>
+        <button id="btn-logout" class="hidden px-3 py-2 rounded-xl stone-panel text-rose-300 hover:text-rose-200 text-xs sm:text-sm font-bold cursor-pointer">
+          🚪 <span class="hidden sm:inline">Tukar Pemain</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCREEN 1: LOGIN & CHARACTER SELECT ==================== -->
+    <section id="screen-login" class="flex-1 flex items-center justify-center py-2">
+      <div class="stone-panel rounded-3xl p-5 sm:p-8 w-full max-w-2xl relative overflow-hidden">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-2xl torch-glow">🕯️</span>
+          <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wider uppercase">
+            Darjah 3 – 6 • 60 Peribahasa
+          </span>
+          <span class="text-2xl torch-glow">🕯️</span>
+        </div>
+
+        <div class="text-center mb-5">
+          <h2 class="font-fantasy text-2xl sm:text-4xl font-black text-amber-400 mb-2 drop-shadow">
+            SELAMAT DATANG KE KUBU NAGA
+          </h2>
+          <p class="text-stone-300 text-sm sm:text-base max-w-lg mx-auto">
+            Jawab 60 soalan peribahasa untuk melepasi 6 bilik penjara, elakkan diri daripada dimakan raksasa, dan bersaing di Papan Pendahulu kelas!
+          </p>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form-area" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label for="player-name-input" class="block text-amber-300 font-bold text-sm mb-1.5">
+                Nama Murid <span class="text-rose-400">*</span>
+              </label>
+              <input
+                id="player-name-input"
+                type="text"
+                maxlength="30"
+                placeholder="Contoh: Aiman, Siti, Dani..."
+                class="w-full px-4 py-3 rounded-xl bg-stone-900/90 border-2 border-amber-500/50 text-white placeholder-stone-400 font-bold text-base focus:outline-none focus:border-amber-400"
+              />
+            </div>
+            <div>
+              <label for="player-class-input" class="block text-amber-300 font-bold text-sm mb-1.5">
+                Kelas
+              </label>
+              <input
+                id="player-class-input"
+                type="text"
+                maxlength="18"
+                placeholder="Cth: 5 Amanah"
+                class="w-full px-4 py-3 rounded-xl bg-stone-900/90 border-2 border-amber-500/50 text-white placeholder-stone-400 font-bold text-base focus:outline-none focus:border-amber-400"
+              />
+            </div>
+          </div>
+          <p id="login-error" class="hidden text-rose-400 text-xs font-bold">Sila masukkan nama murid dahulu.</p>
+
+          <!-- Avatar Selection -->
+          <div>
+            <p class="text-amber-300 font-bold text-sm mb-2">Pilih Watak Pengembara:</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="avatar-grid"></div>
+          </div>
+
+          <button id="btn-start-check" class="w-full py-4 rounded-2xl btn-gold font-fantasy font-bold text-lg sm:text-xl tracking-wide cursor-pointer">
+            ⚔️ Masuk ke Kubu Naga
+          </button>
+
+          <!-- Action Row: Leaderboard & Teacher Setup -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button id="btn-login-leaderboard" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition">
+              🏆 Lihat Papan Pendahulu Kelas
+            </button>
+            <button id="btn-teacher-setup" type="button" class="py-2.5 px-4 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-stone-600 text-stone-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer transition">
+              ⚙️ Tetapan Guru
+            </button>
+          </div>
+
+          <!-- Cloud Sync Status Pill -->
+          <div class="text-center">
+            <span id="login-cloud-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-stone-900/80 border border-stone-700 text-stone-400">
+              💾 Mod Tempatan (Peranti Ini Sahaja)
+            </span>
+          </div>
+
+          <!-- Saved Players Quick Select -->
+          <div id="saved-players-section" class="hidden pt-4 border-t border-amber-500/20">
+            <p class="text-amber-300/90 text-xs sm:text-sm font-bold mb-2">
+              📜 Pemain Tersimpan (Peranti Ini) — Klik nama untuk sambung:
+            </p>
+            <div id="saved-players-list" class="flex flex-wrap gap-2 max-h-36 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Returning Player Welcome Back Panel -->
+        <div id="welcome-back-area" class="hidden space-y-5 text-center py-2">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-500/20 border-2 border-amber-400 text-4xl mb-1" id="wb-avatar">
+            🛡️
+          </div>
+          <div>
+            <h3 class="font-fantasy text-2xl sm:text-3xl font-bold text-amber-300" id="wb-greeting">
+              Selamat kembali!
+            </h3>
+            <p id="wb-source-note" class="text-stone-300 text-sm mt-1">Kemajuan anda telah disimpan.</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-md mx-auto">
+            <div class="bg-stone-900/80 border border-amber-500/30 rounded-xl p-3">
+              <div class="text-xs text-stone-400 font-bold">Bilik Semasa</div>
+              <div class="text-base sm:text-lg font-extrabold text-sky-300" id="wb-chamber">Bilik 1</div>
+            </div>
+            <div class="bg-stone-900/80 border border-amber-500/30 rounded-xl p-3">
+              <div class="text-xs text-stone-400 font-bold">Soalan</div>
+              <div class="text-base sm:text-lg font-extrabold text-amber-300" id="wb-question">1 / 60</div>
+            </div>
+            <div class="bg-stone-900/80 border border-amber-500/30 rounded-xl p-3">
+              <div class="text-xs text-stone-400 font-bold">Markah</div>
+              <div class="text-base sm:text-lg font-extrabold text-yellow-400" id="wb-score">0 ⭐</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button id="btn-continue-game" class="flex-1 py-3.5 px-6 rounded-2xl btn-gold font-fantasy font-bold text-base sm:text-lg cursor-pointer">
+              🚀 Sambung Pengembaraan
+            </button>
+            <button id="btn-reset-prompt" class="py-3.5 px-5 rounded-2xl bg-stone-800 hover:bg-rose-900/80 border-2 border-rose-500/50 text-rose-200 font-bold text-sm sm:text-base cursor-pointer transition">
+              🔄 Mula Semula
+            </button>
+          </div>
+          <button id="btn-back-login" class="text-stone-400 hover:text-amber-300 text-xs font-bold underline cursor-pointer">
+            ← Tukar nama pemain lain
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: MAIN DUNGEON ARENA ==================== -->
+    <main id="screen-game" class="hidden flex-1 flex flex-col gap-4">
+
+      <!-- Player & Chamber HUD -->
+      <div class="stone-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="hud-avatar" class="w-11 h-11 rounded-xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-2xl">
+            🛡️
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="hud-name" class="font-extrabold text-white text-sm sm:text-base">Pengembara</span>
+              <span id="hud-kelas" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-bold">5 Amanah</span>
+              <span id="hud-sync-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-stone-800 text-stone-300 font-bold">💾 Mod Tempatan</span>
+            </div>
+            <div class="text-xs text-amber-300 font-bold" id="hud-chamber-title">Bilik 1: Gua Goblin (Darjah 3–4)</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-4 flex-wrap">
+          <!-- 3 Hearts per room -->
+          <div class="flex items-center gap-1 bg-stone-900/80 px-3 py-1.5 rounded-xl border border-rose-500/30" title="Nyawa Bilik Ini (3 Nyawa)">
+            <div id="hud-hearts" class="flex items-center gap-0.5 text-base sm:text-lg">❤️❤️❤️</div>
+          </div>
+
+          <!-- Score -->
+          <div class="flex items-center gap-1.5 bg-stone-900/80 px-3 py-1.5 rounded-xl border border-amber-500/30" title="Jumlah Markah">
+            <span>⭐</span>
+            <span id="hud-score" class="font-extrabold text-amber-300 text-sm sm:text-base">0</span>
+          </div>
+
+          <!-- D20 Once per Room -->
+          <button id="btn-d20" class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-purple-300 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-xs sm:text-sm shadow-lg cursor-pointer transition">
+            <span class="text-base">🎲</span>
+            <span id="d20-label">Dadu D20 (1x)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Visual Chase / Escape Arena -->
+      <div id="arena-box" class="stone-panel rounded-2xl p-4 sm:p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between text-xs font-bold mb-2">
+          <span class="text-rose-400 flex items-center gap-1">
+            👹 <span id="monster-name-label">Goblin Ganas</span>
+          </span>
+          <span class="text-amber-300" id="question-counter-label">Soalan 1 / 60</span>
+          <span class="text-sky-300 flex items-center gap-1">
+            🚪 Pintu (<span id="runes-count-label">0</span>/10)
+          </span>
+        </div>
+
+        <!-- Monster Proximity Track -->
+        <div class="relative h-24 sm:h-28 rounded-xl bg-gradient-to-r from-rose-950/70 via-stone-900/90 to-sky-950/70 border border-stone-700/80 flex items-center px-3 sm:px-6 overflow-hidden">
+          <div class="absolute inset-x-0 bottom-0 h-5 bg-stone-800/80 border-t border-stone-700"></div>
+
+          <!-- Monster -->
+          <div id="monster-container" class="absolute bottom-3 transition-all duration-500 ease-out flex flex-col items-center z-10" style="left: 5%;">
+            <div id="monster-svg-wrap" class="w-16 h-16 sm:w-20 sm:h-20 monster-idle"></div>
+          </div>
+
+          <!-- Player -->
+          <div id="player-container" class="absolute bottom-3 left-1/2 -translate-x-1/2 transition-all duration-300 flex flex-col items-center z-10">
+            <div class="text-3xl sm:text-4xl drop-shadow-lg" id="arena-player-avatar">🛡️</div>
+            <span class="text-[10px] font-extrabold bg-amber-500 text-stone-950 px-1.5 rounded-full mt-0.5">ANDA</span>
+          </div>
+
+          <!-- Locked Escape Door -->
+          <div class="absolute right-3 sm:right-5 bottom-3 flex flex-col items-center z-10">
+            <div class="w-12 h-16 sm:w-14 sm:h-20 rounded-t-full bg-stone-800 border-2 border-amber-500/70 flex flex-col items-center justify-center shadow-inner">
+              <span class="text-xl sm:text-2xl" id="door-lock-icon">🔒</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10 Glowing Runes -->
+        <div class="mt-3 flex items-center justify-center gap-1.5 sm:gap-2" id="runes-bar"></div>
+      </div>
+
+      <!-- Question Parchment Scroll -->
+      <div class="parchment-box rounded-3xl p-5 sm:p-7 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="q-type-badge" class="px-3 py-1 rounded-full bg-amber-900/15 border border-amber-900/30 text-amber-950 text-xs font-extrabold uppercase tracking-wide">
+              TEKA PERIBAHASA
+            </span>
+            <div class="flex items-center gap-2">
+              <span id="q-streak-badge" class="hidden px-2.5 py-1 rounded-full bg-orange-600 text-white text-xs font-extrabold">
+                🔥 Rentetan 2x
+              </span>
+              <span id="q-level-badge" class="px-3 py-1 rounded-full bg-emerald-900/15 border border-emerald-900/30 text-emerald-950 text-xs font-extrabold">
+                Darjah 3 & 4
+              </span>
+            </div>
+          </div>
+
+          <!-- D20 Hint Banner (shown on roll 15-19) -->
+          <div id="d20-hint-banner" class="hidden mb-3 px-3.5 py-2 rounded-xl bg-purple-100 border border-purple-400 text-purple-950 text-xs sm:text-sm font-bold">
+            ✨ Petunjuk Sihir: <span id="d20-hint-text"></span>
+          </div>
+
+          <p id="q-prompt-label" class="text-xs sm:text-sm font-bold text-amber-900 uppercase tracking-wide mb-1">
+            Apakah peribahasa yang tepat bagi maksud ini?
+          </p>
+          <h3 id="question-text" class="text-lg sm:text-2xl font-extrabold text-stone-900 leading-snug mb-5">
+            Memuatkan soalan...
+          </h3>
+
+          <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4"></div>
+        </div>
+
+        <!-- Feedback Box -->
+        <div id="feedback-box" class="hidden mt-5 rounded-2xl p-4 border-2 transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <p id="feedback-title" class="font-extrabold text-base sm:text-lg"></p>
+              <p id="feedback-meaning" class="text-sm font-semibold"></p>
+            </div>
+            <button id="btn-next-question" class="shrink-0 py-3 px-6 rounded-xl btn-gold font-fantasy font-bold text-sm sm:text-base cursor-pointer">
+              Teruskan ➜
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== SCREEN 3: VICTORY & CERTIFICATE ==================== -->
+    <section id="screen-victory" class="hidden flex-1 flex items-center justify-center py-4">
+      <div class="stone-panel rounded-3xl p-5 sm:p-8 w-full max-w-3xl text-center space-y-6">
+        <div class="text-5xl sm:text-6xl">🏆🐉✨</div>
+        <div>
+          <h2 class="font-fantasy text-2xl sm:text-4xl font-black text-amber-400">
+            TAHNIAH! ANDA BERJAYA MELARIKAN DIRI DARI KUBU NAGA!
+          </h2>
+          <p class="text-stone-300 text-sm sm:text-base mt-2">
+            Semua 60 peribahasa Darjah 3–6 telah diselesaikan dan Naga Purba Ignis telah ditewaskan!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto">
+          <div class="bg-stone-900/80 border border-amber-500/40 rounded-2xl p-3">
+            <div class="text-xs text-stone-400 font-bold">Ketepatan</div>
+            <div id="vic-accuracy" class="text-xl sm:text-2xl font-black text-emerald-400">100%</div>
+          </div>
+          <div class="bg-stone-900/80 border border-amber-500/40 rounded-2xl p-3">
+            <div class="text-xs text-stone-400 font-bold">Jumlah Markah</div>
+            <div id="vic-score" class="text-xl sm:text-2xl font-black text-amber-400">0 ⭐</div>
+          </div>
+          <div class="bg-stone-900/80 border border-amber-500/40 rounded-2xl p-3">
+            <div class="text-xs text-stone-400 font-bold">Jawapan Betul</div>
+            <div id="vic-correct" class="text-xl sm:text-2xl font-black text-sky-400">60/60</div>
+          </div>
+        </div>
+
+        <!-- Printable Certificate -->
+        <div id="certificate-printable" class="parchment-box rounded-2xl p-6 sm:p-8 text-center border-4 border-double border-amber-700">
+          <div class="text-xs font-extrabold uppercase tracking-widest text-amber-800 mb-1">
+            Sijil Penghargaan Pengembara Bahasa Melayu
+          </div>
+          <h3 class="font-fantasy text-2xl sm:text-3xl font-black text-amber-950 mb-3">
+            SIJIL PENGEMBARA KUBU NAGA
+          </h3>
+          <p class="text-stone-700 text-sm font-semibold">Dengan ini diperakui bahawa</p>
+          <p id="cert-name" class="font-fantasy text-2xl sm:text-3xl font-black text-amber-900 my-2 underline decoration-amber-600">
+            Nama Murid
+          </p>
+          <p class="text-stone-800 text-sm sm:text-base max-w-md mx-auto font-semibold">
+            telah berjaya menamatkan kesemua <strong>60 Soalan Peribahasa Darjah 3–6</strong> dan melarikan diri daripada 6 raksasa di Kubu Naga dengan cemerlang!
+          </p>
+          <div class="mt-5 pt-4 border-t border-amber-800/30 flex items-center justify-between text-xs font-bold text-amber-900">
+            <span id="cert-class">Watak: Kesatria</span>
+            <span id="cert-date">Tarikh: -</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="btn-vic-leaderboard" class="py-3 px-6 rounded-xl btn-gold font-fantasy font-bold text-sm sm:text-base cursor-pointer">
+            🏆 Papan Pendahulu
+          </button>
+          <button id="btn-print-cert" class="py-3 px-6 rounded-xl btn-arcane font-bold text-sm sm:text-base cursor-pointer">
+            🖨️ Cetak Sijil
+          </button>
+          <button id="btn-vic-glossary" class="py-3 px-6 rounded-xl stone-panel text-emerald-300 font-bold text-sm sm:text-base cursor-pointer">
+            📖 Buku Peribahasa
+          </button>
+          <button id="btn-play-again" class="py-3 px-6 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-amber-300 font-bold text-sm sm:text-base cursor-pointer">
+            🔄 Main Semula
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal 1: Dimakan Raksasa (Retry Room) -->
+  <div id="modal-eaten" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="stone-panel rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-4 border-2 border-rose-500">
+      <div class="text-5xl">😱👹</div>
+      <h3 class="font-fantasy text-2xl sm:text-3xl font-black text-rose-400">DIMAKAN RAKSASA!</h3>
+      <p class="text-stone-200 text-sm sm:text-base">
+        Alamak! Nyawa anda telah habis dan raksasa berjaya menangkap anda. Jangan putus asa—cuba semula <strong>bilik ini</strong> dengan 3 nyawa baharu tanpa kehilangan kemajuan bilik sebelumnya!
+      </p>
+      <button id="btn-retry-room" class="w-full py-3.5 rounded-2xl btn-gold font-fantasy font-bold text-lg cursor-pointer">
+        ⚔️ Cuba Semula Bilik Ini (+3 ❤️)
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 2: Chamber Cleared -->
+  <div id="modal-chamber-clear" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="stone-panel rounded-3xl p-6 sm:p-8 max-w-md w-full text-center space-y-4 border-2 border-emerald-400">
+      <div class="text-5xl">🗝️✨</div>
+      <h3 class="font-fantasy text-2xl font-black text-emerald-400" id="cc-title">PINTU TERBUKA!</h3>
+      <p class="text-stone-200 text-sm sm:text-base" id="cc-desc"></p>
+      <div class="bg-stone-900/80 rounded-xl p-3 border border-amber-500/30 text-amber-300 font-bold text-sm">
+        Bonus Bilik: +200 Markah ⭐ • Nyawa Dipulihkan (3 ❤️) • Dadu D20 Sedia!
+      </div>
+      <button id="btn-next-chamber" class="w-full py-3.5 rounded-2xl btn-gold font-fantasy font-bold text-lg cursor-pointer">
+        Masuk ke Bilik Seterusnya ➜
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 3: D20 Result -->
+  <div id="modal-d20" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="stone-panel rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center space-y-4 border-2 border-purple-400">
+      <div id="d20-modal-die" class="text-6xl inline-block">🎲</div>
+      <h3 class="font-fantasy text-2xl font-black text-purple-300" id="d20-result-title">DADU SAKTI D20!</h3>
+      <p class="text-stone-200 text-sm sm:text-base font-semibold" id="d20-result-desc"></p>
+      <button id="btn-close-d20" class="w-full py-3 rounded-xl btn-arcane font-bold cursor-pointer">
+        Teruskan ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 4: Dungeon Map -->
+  <div id="modal-map" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="stone-panel rounded-3xl p-5 sm:p-7 max-w-2xl w-full max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-fantasy text-xl sm:text-2xl font-bold text-amber-400">🗺️ PETA PENJARA KUBU NAGA</h3>
+        <button id="btn-close-map" class="px-3 py-1 rounded-lg bg-stone-800 text-stone-300 hover:text-white font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="map-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Buku Peribahasa (Searchable & Filterable) -->
+  <div id="modal-glossary" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="stone-panel rounded-3xl p-5 sm:p-7 max-w-2xl w-full max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="font-fantasy text-xl sm:text-2xl font-bold text-emerald-400">📖 BUKU PERIBAHASA (60)</h3>
+          <p class="text-xs text-stone-400">Cari dan ulang kaji peribahasa Darjah 3–6</p>
+        </div>
+        <button id="btn-close-glossary" class="px-3 py-1 rounded-lg bg-stone-800 text-stone-300 hover:text-white font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 mb-3">
+        <input id="glossary-search" type="text" placeholder="Cari peribahasa atau maksud..." class="flex-1 px-3 py-2 rounded-xl bg-stone-900 border border-stone-700 text-white text-sm focus:outline-none focus:border-emerald-400" />
+        <select id="glossary-filter" class="px-3 py-2 rounded-xl bg-stone-900 border border-stone-700 text-emerald-300 text-sm font-bold focus:outline-none">
+          <option value="all">Semua (60)</option>
+          <option value="Darjah 3 & 4">Darjah 3 & 4 (30)</option>
+          <option value="Darjah 5 & 6">Darjah 5 & 6 (30)</option>
+        </select>
+      </div>
+      <div id="glossary-list" class="space-y-2 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Papan Pendahulu (Class Leaderboard) -->
+  <div id="modal-leaderboard" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="stone-panel rounded-3xl p-4 sm:p-7 max-w-3xl w-full max-h-[90vh] flex flex-col border-2 border-amber-400/70">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="font-fantasy text-xl sm:text-2xl font-black text-amber-400 flex items-center gap-2">
+            🏆 PAPAN PENDAHULU KELAS
+          </h3>
+          <p id="lb-status-text" class="text-xs font-bold text-stone-300 mt-0.5">
+            Memuatkan data...
+          </p>
+        </div>
+        <button id="btn-close-lb" class="px-3 py-1.5 rounded-xl bg-stone-800 text-stone-300 hover:text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Controls: Class Filter & Refresh -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-amber-500/20">
+        <div class="flex items-center gap-2">
+          <label for="lb-class-filter" class="text-xs font-bold text-amber-300">Tapis Kelas:</label>
+          <select id="lb-class-filter" class="px-3 py-1.5 rounded-xl bg-stone-900 border border-amber-500/40 text-white text-xs sm:text-sm font-bold focus:outline-none">
+            <option value="ALL">Semua Kelas</option>
+          </select>
+        </div>
+        <button id="btn-refresh-lb" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer transition">
+          🔄 Muat Semula
+        </button>
+      </div>
+
+      <!-- Leaderboard Table/List -->
+      <div id="lb-container" class="overflow-y-auto flex-1 space-y-2 pr-1">
+        <p class="text-center text-stone-400 py-8 text-sm">Memuatkan Papan Pendahulu...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: Tetapan Guru (Google Apps Script Setup) -->
+  <div id="modal-teacher" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="stone-panel rounded-3xl p-5 sm:p-7 max-w-2xl w-full max-h-[90vh] flex flex-col border-2 border-sky-400/60">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="font-fantasy text-xl sm:text-2xl font-bold text-sky-300">⚙️ TETAPAN GURU (GOOGLE SHEETS)</h3>
+          <p class="text-xs text-stone-400">Sambungkan Google Apps Script untuk mengumpul markah merentas semua peranti murid.</p>
+        </div>
+        <button id="btn-close-teacher" class="px-3 py-1.5 rounded-xl bg-stone-800 text-stone-300 hover:text-white font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="overflow-y-auto space-y-4 pr-1 flex-1 text-sm">
+        <!-- Current Connection Status -->
+        <div class="bg-stone-900/90 border border-sky-500/30 rounded-2xl p-3 flex items-center justify-between gap-2 flex-wrap">
+          <span class="text-xs font-bold text-stone-300">Status Sambungan Semasa:</span>
+          <span id="teacher-conn-source" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-stone-800 text-amber-300">Mod Tempatan</span>
+        </div>
+
+        <!-- Step 1: URL Input -->
+        <div class="bg-stone-900/80 border border-stone-700 rounded-2xl p-4 space-y-3">
+          <label for="gas-url-input" class="block font-bold text-amber-300 text-xs sm:text-sm">
+            1. Tampal URL Web App Google Apps Script:
+          </label>
+          <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/...../exec" class="w-full px-3 py-2.5 rounded-xl bg-stone-950 border border-stone-600 text-white text-xs sm:text-sm font-mono focus:outline-none focus:border-sky-400" />
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-save-gas" class="px-4 py-2 rounded-xl btn-gold font-bold text-xs sm:text-sm cursor-pointer">💾 Simpan URL</button>
+            <button id="btn-test-gas" class="px-4 py-2 rounded-xl btn-arcane font-bold text-xs sm:text-sm cursor-pointer">🔌 Uji Sambungan</button>
+            <button id="btn-copy-share-link" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm cursor-pointer">🔗 Salin Pautan Murid (?api=...)</button>
+          </div>
+          <p id="gas-test-result" class="hidden text-xs font-bold mt-1"></p>
+        </div>
+
+        <!-- Step 2: Code.gs Viewer -->
+        <div class="bg-stone-900/80 border border-stone-700 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-amber-300 text-xs sm:text-sm">2. Kod Google Apps Script (Code.gs):</span>
+            <button id="btn-copy-codegs" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs cursor-pointer">
+              📋 Salin Kod Code.gs
+            </button>
+          </div>
+          <p class="text-xs text-stone-400">
+            Buka Google Sheets baharu → <strong>Extensions &gt; Apps Script</strong> → Tampal kod di bawah → <strong>Deploy &gt; New deployment &gt; Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).
+          </p>
+          <textarea id="codegs-textarea" readonly rows="9" class="w-full p-3 rounded-xl bg-stone-950 border border-stone-700 text-emerald-300 font-mono text-[11px] leading-relaxed focus:outline-none"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8: Confirm Reset -->
+  <div id="modal-confirm-reset" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="stone-panel rounded-3xl p-6 max-w-sm w-full text-center space-y-4 border-2 border-rose-500/70">
+      <div class="text-4xl">⚠️</div>
+      <h3 class="font-fantasy text-xl font-bold text-rose-400">Mula Semula Pengembaraan?</h3>
+      <p class="text-stone-300 text-sm">
+        Semua kemajuan dan markah bagi pemain ini akan ditetapkan semula ke Soalan 1.
+      </p>
+      <div class="flex gap-3">
+        <button id="btn-cancel-reset" class="flex-1 py-2.5 rounded-xl bg-stone-800 text-stone-200 font-bold cursor-pointer">Batal</button>
+        <button id="btn-confirm-reset" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold cursor-pointer">Ya, Mula Semula</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TETAPAN GURU (GITHUB PAGES)
+    // Tampal URL Web App Google Apps Script anda di antara tanda petik di bawah.
+    // Contoh: const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+    // =========================================================================
+    const DEFAULT_GAS_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    const PLACEHOLDER_GAS_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const STORAGE_KEY_PLAYERS = 'kubu_naga_players_v3';
+    const STORAGE_KEY_GAS_URL = 'kubu_naga_gas_url';
+
+    /**
+     * Menentukan URL Google Apps Script aktif mengikut keutamaan:
+     * 1. Parameter URL (?api=...)
+     * 2. localStorage ('kubu_naga_gas_url')
+     * 3. DEFAULT_GAS_URL (jika sah dan bukan pemegang tempat)
+     */
+    function resolveGasConfig() {
+      const params = new URLSearchParams(window.location.search);
+      const urlParam = (params.get('api') || '').trim();
+      if (urlParam.startsWith('https://script.google.com')) {
+        localStorage.setItem(STORAGE_KEY_GAS_URL, urlParam);
+        return { url: urlParam, source: 'param', label: 'Parameter URL (?api=...)' };
+      }
+
+      const saved = (localStorage.getItem(STORAGE_KEY_GAS_URL) || '').trim();
+      if (saved.startsWith('https://script.google.com')) {
+        return { url: saved, source: 'localStorage', label: 'Tetapan Pelayar (localStorage)' };
+      }
+
+      const def = (DEFAULT_GAS_URL || '').trim();
+      if (def !== PLACEHOLDER_GAS_URL && def.startsWith('https://script.google.com')) {
+        return { url: def, source: 'default', label: 'Tetapan GitHub (DEFAULT_GAS_URL)' };
+      }
+
+      return { url: '', source: 'none', label: 'Mod Tempatan (Tiada Sambungan Awan)' };
+    }
+
+    function getGasUrl() {
+      return resolveGasConfig().url;
+    }
+
+    // Complete ready-to-use Google Apps Script (Code.gs) using sheet "MarkahPeribahasa"
+    const CODE_GS_TEMPLATE = `// Google Apps Script (Code.gs) untuk Kubu Naga: 60 Peribahasa
+// Cara guna: Extensions > Apps Script > Tampal kod ini > Deploy > New deployment > Web app
+// Execute as: Me | Who has access: Anyone
+
+const SHEET_NAME = 'MarkahPeribahasa';
+
+function getSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow([
+      'key', 'name', 'kelas', 'hero', 'score',
+      'currentIndex', 'roomsCleared', 'correctCount',
+      'totalAnswered', 'completed', 'updatedAt'
+    ]);
+    sheet.getRange(1, 1, 1, 11).setFontWeight('bold');
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'leaderboard';
+  const sheet = getSheet();
+  const rows = sheet.getDataRange().getValues();
+  const data = rows.slice(1).map(r => ({
+    key: String(r[0] || ''),
+    name: String(r[1] || ''),
+    kelas: String(r[2] || ''),
+    hero: String(r[3] || 'kesatria'),
+    score: Number(r[4] || 0),
+    currentIndex: Number(r[5] || 0),
+    roomsCleared: Number(r[6] || 0),
+    correctCount: Number(r[7] || 0),
+    totalAnswered: Number(r[8] || 0),
+    completed: r[9] === true || r[9] === 'TRUE' || r[9] === 'true',
+    updatedAt: Number(r[10] || 0)
+  }));
+
+  if (action === 'getPlayer') {
+    const reqKey = String((e && e.parameter && e.parameter.name) || '')
+      .trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+    const found = data.find(p => p.key === reqKey);
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', player: found || null }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // Default: leaderboard sorted by score descending
+  data.sort((a, b) => b.score - a.score || b.currentIndex - a.currentIndex);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', leaderboard: data }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents);
+    if (body.action === 'saveScore' && body.player) {
+      const p = body.player;
+      const key = String(p.name || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+      if (!key) throw new Error('Nama kosong');
+
+      const sheet = getSheet();
+      const rows = sheet.getDataRange().getValues();
+      let rowIndex = -1;
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]) === key) {
+          rowIndex = i + 1;
+          break;
+        }
+      }
+
+      const rowData = [
+        key, p.name, p.kelas || '', p.hero || 'kesatria',
+        Number(p.score || 0), Number(p.currentIndex || 0),
+        Number(p.roomsCleared || 0), Number(p.correctCount || 0),
+        Number(p.totalAnswered || 0), !!p.completed, Date.now()
+      ];
+
+      if (rowIndex > 0) {
+        sheet.getRange(rowIndex, 1, 1, 11).setValues([rowData]);
+      } else {
+        sheet.appendRow(rowData);
+      }
+
+      return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: 'Tindakan tidak sah' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    // =========================================================================
+    // 2. DATA 60 PERIBAHASA TEPAT (DARJAH 3-4 & DARJAH 5-6)
+    // =========================================================================
+    const PERIBAHASA_LIST = [
+      // Darjah 3 & 4 (1–30)
+      { id: 1, level: 'Darjah 3 & 4', p: 'ambil berat', m: 'memberikan perhatian' },
+      { id: 2, level: 'Darjah 3 & 4', p: 'anak angkat', m: 'anak yang diambil dan dijadikan sebagai anak sendiri' },
+      { id: 3, level: 'Darjah 3 & 4', p: 'anak emas', m: 'orang yang sangat disayangi' },
+      { id: 4, level: 'Darjah 3 & 4', p: 'bawa nasib', m: 'mencari penghidupan di tempat lain' },
+      { id: 5, level: 'Darjah 3 & 4', p: 'berat sebelah', m: 'tidak adil' },
+      { id: 6, level: 'Darjah 3 & 4', p: 'besar hati', m: 'bangga atau gembira' },
+      { id: 7, level: 'Darjah 3 & 4', p: 'buah tangan', m: 'barang yang dibawa sebagai hadiah' },
+      { id: 8, level: 'Darjah 3 & 4', p: 'buruk siku', m: 'mengambil semula sesuatu yang pernah diberikan kepada seseorang' },
+      { id: 9, level: 'Darjah 3 & 4', p: 'cakar ayam', m: 'tulisan yang buruk dan sukar dibaca' },
+      { id: 10, level: 'Darjah 3 & 4', p: 'campur tangan', m: 'melibatkan diri dalam hal orang lain' },
+      { id: 11, level: 'Darjah 3 & 4', p: 'cari jalan', m: 'berusaha untuk mencapai sesuatu perkara' },
+      { id: 12, level: 'Darjah 3 & 4', p: 'fasih lidah', m: 'lancar berbicara dan betul sebutannya' },
+      { id: 13, level: 'Darjah 3 & 4', p: 'hidung tinggi', m: 'sombong' },
+      { id: 14, level: 'Darjah 3 & 4', p: 'jalan tengah', m: 'tidak berat sebelah atau tidak memihak kepada sesiapa' },
+      { id: 15, level: 'Darjah 3 & 4', p: 'kaki ayam', m: 'tidak memakai alas kaki atau kasut' },
+      { id: 16, level: 'Darjah 3 & 4', p: 'kaki bangku', m: 'tidak pandai bermain bola' },
+      { id: 17, level: 'Darjah 3 & 4', p: 'kecil hati', m: 'tersinggung' },
+      { id: 18, level: 'Darjah 3 & 4', p: 'keras kepala', m: 'degil' },
+      { id: 19, level: 'Darjah 3 & 4', p: 'lepas tangan', m: 'tidak masuk campur dalam sesuatu hal' },
+      { id: 20, level: 'Darjah 3 & 4', p: 'lurus akal', m: 'jujur' },
+      { id: 21, level: 'Darjah 3 & 4', p: 'manis mulut', m: 'bercakap dengan lemah-lembut' },
+      { id: 22, level: 'Darjah 3 & 4', p: 'mati akal', m: 'tidak tahu apa yang hendak dilakukan' },
+      { id: 23, level: 'Darjah 3 & 4', p: 'muka tembok', m: 'tidak tahu malu' },
+      { id: 24, level: 'Darjah 3 & 4', p: 'murah hati', m: 'suka memberikan bantuan' },
+      { id: 25, level: 'Darjah 3 & 4', p: 'rendah hati', m: 'tidak sombong' },
+      { id: 26, level: 'Darjah 3 & 4', p: 'ringan mulut', m: 'peramah / mudah menyatakan pendapat' },
+      { id: 27, level: 'Darjah 3 & 4', p: 'ringan tulang', m: 'rajin bekerja' },
+      { id: 28, level: 'Darjah 3 & 4', p: 'tajam akal', m: 'cepat menerima pelajaran' },
+      { id: 29, level: 'Darjah 3 & 4', p: 'tanda mata', m: 'hadiah yang diberikan sebagai kenang-kenangan' },
+      { id: 30, level: 'Darjah 3 & 4', p: 'otak udang', m: 'bodoh' },
+
+      // Darjah 5 & 6 (31–60)
+      { id: 31, level: 'Darjah 5 & 6', p: 'air dicencang tiada putus', m: 'perselisihan antara adik-beradik tidak akan berpanjangan; ikatan persaudaraan tidak boleh diputuskan' },
+      { id: 32, level: 'Darjah 5 & 6', p: 'bagai aur dengan tebing', m: 'saling membantu' },
+      { id: 33, level: 'Darjah 5 & 6', p: 'bagai dakwat dengan kertas', m: 'sesuai benar; tidak boleh berpisah' },
+      { id: 34, level: 'Darjah 5 & 6', p: 'bagai isi dengan kuku', m: 'sangat rapat' },
+      { id: 35, level: 'Darjah 5 & 6', p: 'bagai menghitung bulu kambing', m: 'usaha yang sia-sia' },
+      { id: 36, level: 'Darjah 5 & 6', p: 'bagai tikus membaiki labu', m: 'orang yang cuba membaiki sesuatu yang tidak diketahuinya, akhirnya barang yang dibaiki itu bertambah rosak' },
+      { id: 37, level: 'Darjah 5 & 6', p: 'baik budi', m: 'berperangai mulia dan berniat baik' },
+      { id: 38, level: 'Darjah 5 & 6', p: 'banting tulang', m: 'bekerja keras dengan bermati-matian' },
+      { id: 39, level: 'Darjah 5 & 6', p: 'berani mati', m: 'tidak berasa takut walaupun akan menghadapi bahaya' },
+      { id: 40, level: 'Darjah 5 & 6', p: 'buang yang keruh, ambil yang jernih', m: 'berdamai dan melupakan pertelingkahan' },
+      { id: 41, level: 'Darjah 5 & 6', p: 'cubit paha kanan, paha kiri terasa juga', m: 'apabila seseorang teraniaya, kaum keluarganya akan terasa' },
+      { id: 42, level: 'Darjah 5 & 6', p: 'diam-diam ubi', m: 'tidak banyak bercakap tetapi berfikir / banyak pengetahuan' },
+      { id: 43, level: 'Darjah 5 & 6', p: 'hendak seribu daya, tak hendak seribu dalih', m: 'kalau mahu, berusaha bersungguh-sungguh tetapi kalau tidak mahu, memberikan bermacam-macam alasan' },
+      { id: 44, level: 'Darjah 5 & 6', p: 'kata putus', m: 'ketentuan terakhir; keputusan rundingan' },
+      { id: 45, level: 'Darjah 5 & 6', p: 'langkah seribu', m: 'melarikan diri dengan sekuat-kuat hati kerana ketakutan' },
+      { id: 46, level: 'Darjah 5 & 6', p: 'lapang dada', m: 'berasa senang atau mempunyai perasaan yang sabar' },
+      { id: 47, level: 'Darjah 5 & 6', p: 'makan suap', m: 'menerima rasuah' },
+      { id: 48, level: 'Darjah 5 & 6', p: 'panjang akal', m: 'bijaksana' },
+      { id: 49, level: 'Darjah 5 & 6', p: 'perah otak', m: 'berfikir atau belajar bersungguh-sungguh' },
+      { id: 50, level: 'Darjah 5 & 6', p: 'putih hati', m: 'ikhlas' },
+      { id: 51, level: 'Darjah 5 & 6', p: 'seperti anjing dengan kucing', m: 'selalu bergaduh' },
+      { id: 52, level: 'Darjah 5 & 6', p: 'seperti garam jatuh di air', m: 'cepat meresap atau segera mengerti nasihat atau pelajaran' },
+      { id: 53, level: 'Darjah 5 & 6', p: 'seperti kacang lupakan kulit', m: 'orang yang melupakan budi baik serta pertolongan orang lain apabila telah hidup senang' },
+      { id: 54, level: 'Darjah 5 & 6', p: 'seperti katak di bawah tempurung', m: 'orang yang cetek ilmu pengetahuannya kerana tidak terdedah dengan isu semasa di sekelilingnya' },
+      { id: 55, level: 'Darjah 5 & 6', p: 'seperti langit dengan bumi', m: 'sangat berbeza' },
+      { id: 56, level: 'Darjah 5 & 6', p: 'seperti lipas kudung', m: 'cepat dan cekap' },
+      { id: 57, level: 'Darjah 5 & 6', p: 'tahan hati', m: 'tabah' },
+      { id: 58, level: 'Darjah 5 & 6', p: 'tangan kosong', m: 'datang tidak membawa apa-apa' },
+      { id: 59, level: 'Darjah 5 & 6', p: 'tangan terbuka', m: 'menerima kedatangan seseorang dengan gembira atau sukacita' },
+      { id: 60, level: 'Darjah 5 & 6', p: 'tulang belakang', m: 'sumber kekuatan; orang yang dianggap tempat berlindung dalam sesuatu kumpulan dan lain-lain' }
+    ];
+
+    // =========================================================================
+    // 3. WATAK & 6 BILIK PENJARA (RAKSASA SVG)
+    // =========================================================================
+    const AVATARS = [
+      { id: 'kesatria', name: 'Kesatria', icon: '🛡️', desc: 'Berani & Teguh' },
+      { id: 'sihir', name: 'Ahli Sihir', icon: '🧙', desc: 'Bijak & Tangkas' },
+      { id: 'pemanah', name: 'Pemanah', icon: '🏹', desc: 'Tepat & Pantas' },
+      { id: 'pengintip', name: 'Pengintip', icon: '🗡️', desc: 'Licik & Cekap' }
+    ];
+
+    const CHAMBERS = [
+      {
+        id: 1, title: 'Bilik 1: Gua Goblin', level: 'Darjah 3 & 4', monster: 'Goblin Ganas',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
+          <polygon points="10,35 30,40 25,52" fill="#4ade80" stroke="#14532d" stroke-width="3"/>
+          <polygon points="90,35 70,40 75,52" fill="#4ade80" stroke="#14532d" stroke-width="3"/>
+          <circle cx="50" cy="52" r="28" fill="#22c55e" stroke="#14532d" stroke-width="3"/>
+          <circle cx="39" cy="46" r="6" fill="#fef08a"/><circle cx="40" cy="46" r="2.5" fill="#dc2626"/>
+          <circle cx="61" cy="46" r="6" fill="#fef08a"/><circle cx="60" cy="46" r="2.5" fill="#dc2626"/>
+          <path d="M36 64 Q50 74 64 64" fill="#7f1d1d" stroke="#14532d" stroke-width="2.5"/>
+          <polygon points="41,65 44,71 47,65" fill="#fff"/><polygon points="53,65 56,71 59,65" fill="#fff"/>
+        </svg>`
+      },
+      {
+        id: 2, title: 'Bilik 2: Jambatan Tengkorak', level: 'Darjah 3 & 4', monster: 'Kesatria Rangka',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
+          <path d="M26 48 C26 22 74 22 74 48 C74 62 66 68 64 78 L36 78 C34 68 26 62 26 48 Z" fill="#e7e5e4" stroke="#44403c" stroke-width="3"/>
+          <circle cx="39" cy="48" r="7" fill="#1c1917"/><circle cx="61" cy="48" r="7" fill="#1c1917"/>
+          <circle cx="39" cy="48" r="2.5" fill="#38bdf8"/><circle cx="61" cy="48" r="2.5" fill="#38bdf8"/>
+          <polygon points="50,54 46,63 54,63" fill="#1c1917"/>
+          <path d="M40 72 L40 78 M46 72 L46 78 M54 72 L54 78 M60 72 L60 78" stroke="#44403c" stroke-width="2.5"/>
+        </svg>`
+      },
+      {
+        id: 3, title: 'Bilik 3: Hutan Beracun', level: 'Darjah 3 & 4', monster: 'Labah-labah Gergasi',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
+          <path d="M25 50 L6 34 M25 56 L4 58 M28 64 L10 80 M75 50 L94 34 M75 56 L96 58 M72 64 L90 80" stroke="#1e1b4b" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="50" cy="54" r="24" fill="#312e81" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="40" cy="48" r="4.5" fill="#ef4444"/><circle cx="60" cy="48" r="4.5" fill="#ef4444"/>
+          <circle cx="47" cy="42" r="3" fill="#ef4444"/><circle cx="53" cy="42" r="3" fill="#ef4444"/>
+          <polygon points="43,66 46,75 49,66" fill="#fff"/><polygon points="51,66 54,75 57,66" fill="#fff"/>
+        </svg>`
+      },
+      {
+        id: 4, title: 'Bilik 4: Menara Sihir', level: 'Darjah 5 & 6', monster: 'Golem Batu',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
+          <polygon points="22,24 78,24 88,55 74,84 26,84 12,55" fill="#78716c" stroke="#292524" stroke-width="3.5"/>
+          <path d="M30 35 L42 48 L35 60" stroke="#44403c" stroke-width="3" fill="none"/>
+          <rect x="31" y="42" width="14" height="8" rx="2" fill="#c084fc"/>
+          <rect x="55" y="42" width="14" height="8" rx="2" fill="#c084fc"/>
+          <rect x="34" y="65" width="32" height="8" rx="2" fill="#292524"/>
+        </svg>`
+      },
+      {
+        id: 5, title: 'Bilik 5: Tasik Api', level: 'Darjah 5 & 6', monster: 'Hydra Berkepala Tiga',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
+          <path d="M30 82 Q24 55 32 36" stroke="#15803d" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M70 82 Q76 55 68 36" stroke="#15803d" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M50 85 L50 32" stroke="#16a34a" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <ellipse cx="30" cy="34" rx="11" ry="9" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+          <ellipse cx="70" cy="34" rx="11" ry="9" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+          <ellipse cx="50" cy="28" rx="13" ry="11" fill="#4ade80" stroke="#14532d" stroke-width="2.5"/>
+          <circle cx="46" cy="26" r="2.5" fill="#ef4444"/><circle cx="54" cy="26" r="2.5" fill="#ef4444"/>
+          <circle cx="28" cy="33" r="2" fill="#ef4444"/><circle cx="72" cy="33" r="2" fill="#ef4444"/>
+        </svg>`
+      },
+      {
+        id: 6, title: 'Bilik 6: Takhta Naga', level: 'Darjah 5 & 6 (Bos Akhir)', monster: 'Naga Purba Ignis',
+        svg: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-lg">
+          <polygon points="24,32 10,10 38,24" fill="#f59e0b" stroke="#7c2d12" stroke-width="2.5"/>
+          <polygon points="76,32 90,10 62,24" fill="#f59e0b" stroke="#7c2d12" stroke-width="2.5"/>
+          <path d="M20 42 Q50 18 80 42 L74 78 Q50 90 26 78 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+          <polygon points="33,44 45,49 36,53" fill="#fde047"/>
+          <polygon points="67,44 55,49 64,53" fill="#fde047"/>
+          <path d="M34 68 L50 74 L66 68" stroke="#450a0a" stroke-width="3.5" fill="none"/>
+          <polygon points="39,69 42,78 45,71" fill="#fff"/><polygon points="55,71 58,78 61,69" fill="#fff"/>
+        </svg>`
+      }
+    ];
+
+    // =========================================================================
+    // 4. BUNYI WEB AUDIO API
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        if (type === 'correct') {
+          [523.25, 659.25, 783.99].forEach((f, i) => {
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.08);
+            g.gain.setValueAtTime(0.13, now + i * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.25);
+          });
+        } else if (type === 'wrong') {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'sawtooth'; o.frequency.setValueAtTime(155, now);
+          o.frequency.exponentialRampToValueAtTime(65, now + 0.35);
+          g.gain.setValueAtTime(0.16, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now); o.stop(now + 0.38);
+        } else if (type === 'dice') {
+          for (let i = 0; i < 6; i++) {
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(320 + Math.random() * 480, now + i * 0.06);
+            g.gain.setValueAtTime(0.1, now + i * 0.06);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.05);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.06);
+          }
+        } else if (type === 'fanfare') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.12);
+            g.gain.setValueAtTime(0.16, now + i * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.42);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + i * 0.12); o.stop(now + i * 0.12 + 0.44);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. KEADAAN PERMAINAN & SIMPANAN TEMPATAN + GOOGLE APPS SCRIPT
+    // =========================================================================
+    let gameState = {
+      name: '',
+      kelas: '',
+      hero: 'kesatria',
+      currentIndex: 0,
+      hearts: 3,
+      score: 0,
+      streak: 0,
+      d20UsedInRoom: false,
+      correctCount: 0,
+      totalAnswered: 0,
+      completed: false
+    };
+
+    let selectedAvatarId = 'kesatria';
+    let pendingReturningPlayer = null;
+    let currentQuestionObj = null;
+    let questionAnswered = false;
+    let leaderboardDataCache = [];
+
+    function normalizeKey(name) {
+      return name.trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    function getLocalPlayersMap() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_PLAYERS) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveLocalPlayersMap(map) {
+      localStorage.setItem(STORAGE_KEY_PLAYERS, JSON.stringify(map));
+    }
+
+    function deleteLocalPlayer(key) {
+      const map = getLocalPlayersMap();
+      delete map[key];
+      saveLocalPlayersMap(map);
+      renderSavedPlayersList();
+      showToast('Rekod pemain tempatan dipadam.', '🗑️');
+    }
+
+    function updateSyncBadges(customHudText) {
+      const cfg = resolveGasConfig();
+      const isCloud = cfg.source !== 'none';
+      const hudBadge = document.getElementById('hud-sync-badge');
+      const loginBadge = document.getElementById('login-cloud-badge');
+
+      if (hudBadge) {
+        hudBadge.textContent = customHudText || (isCloud ? '☁️ Mod Awan Aktif' : '💾 Mod Tempatan');
+        hudBadge.className = isCloud
+          ? 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-900/70 border border-emerald-500/40 text-emerald-300 font-bold'
+          : 'text-[11px] px-2 py-0.5 rounded-full bg-stone-800 text-stone-300 font-bold';
+      }
+
+      if (loginBadge) {
+        if (isCloud) {
+          loginBadge.textContent = '☁️ Mod Awan Aktif';
+          loginBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-950/80 border border-emerald-500/50 text-emerald-300';
+        } else {
+          loginBadge.textContent = '💾 Mod Tempatan (Peranti Ini Sahaja)';
+          loginBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-stone-900/80 border border-stone-700 text-stone-400';
+        }
+      }
+    }
+
+    // Save to localStorage AND silently POST to Google Apps Script if configured
+    async function saveProgress() {
+      if (!gameState.name) return;
+      const key = normalizeKey(gameState.name);
+      const roomsCleared = gameState.completed ? 6 : Math.floor(gameState.currentIndex / 10);
+      const payload = {
+        name: gameState.name,
+        kelas: gameState.kelas,
+        hero: gameState.hero,
+        score: gameState.score,
+        currentIndex: gameState.currentIndex,
+        roomsCleared: roomsCleared,
+        hearts: gameState.hearts,
+        streak: gameState.streak,
+        d20UsedInRoom: gameState.d20UsedInRoom,
+        correctCount: gameState.correctCount,
+        totalAnswered: gameState.totalAnswered,
+        completed: gameState.completed,
+        updatedAt: Date.now()
+      };
+
+      const map = getLocalPlayersMap();
+      map[key] = payload;
+      saveLocalPlayersMap(map);
+
+      const gasUrl = getGasUrl();
+      if (!gasUrl) {
+        updateSyncBadges('💾 Mod Tempatan');
+        return;
+      }
+
+      updateSyncBadges('☁️ Menyimpan...');
+      try {
+        await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'saveScore', player: payload })
+        });
+        updateSyncBadges('☁️ Disimpan');
+      } catch (err) {
+        console.warn('Gagal menyegerak ke Google Sheets:', err);
+        updateSyncBadges('⚠️ Simpanan Tempatan');
+      }
+    }
+
+    // Load player from Google Sheets (cross-device resume)
+    async function fetchCloudPlayer(name) {
+      const gasUrl = getGasUrl();
+      if (!gasUrl) return null;
+      try {
+        const res = await fetch(`${gasUrl}?action=getPlayer&name=${encodeURIComponent(name)}`);
+        const json = await res.json();
+        if (json && json.status === 'ok' && json.player) {
+          return json.player;
+        }
+      } catch (err) {
+        console.warn('Tidak dapat memuatkan pemain dari awan:', err);
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 6. PENJANA SOALAN BERGILIR (GANJIL = TEKA PERIBAHASA, GENAP = TEKA MAKSUD)
+    // =========================================================================
+    function buildQuestion(index) {
+      const item = PERIBAHASA_LIST[index];
+      // Question #1 (index 0) is odd -> TEKA PERIBAHASA; Question #2 (index 1) is even -> TEKA MAKSUD
+      const mode = index % 2 === 0 ? 'TEKA_PERIBAHASA' : 'TEKA_MAKSUD';
+
+      // Pick 3 random distractors from the SAME Darjah level group
+      const sameLevelPool = PERIBAHASA_LIST.filter(x => x.level === item.level && x.id !== item.id);
+      const shuffledPool = [...sameLevelPool].sort(() => Math.random() - 0.5);
+      const distractors = shuffledPool.slice(0, 3);
+
+      const rawChoices = [item, ...distractors].sort(() => Math.random() - 0.5);
+      const correctIdx = rawChoices.findIndex(c => c.id === item.id);
+
+      return {
+        item,
+        mode,
+        options: rawChoices.map(c => mode === 'TEKA_PERIBAHASA' ? c.p : c.m),
+        answer: correctIdx
+      };
+    }
+
+    // =========================================================================
+    // 7. PAPARAN LOGIN & PEMAIN TERSIMPAN
+    // =========================================================================
+    function renderAvatars() {
+      const grid = document.getElementById('avatar-grid');
+      grid.innerHTML = '';
+      AVATARS.forEach(av => {
+        const isSel = av.id === selectedAvatarId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-3 rounded-2xl border-2 text-center transition cursor-pointer ${
+          isSel ? 'bg-amber-500/25 border-amber-400 shadow-lg scale-[1.02]' : 'bg-stone-900/70 border-stone-700 hover:border-amber-500/50'
+        }`;
+        btn.innerHTML = `
+          <div class="text-3xl mb-1">${av.icon}</div>
+          <div class="font-extrabold text-sm text-white">${av.name}</div>
+          <div class="text-[11px] text-amber-200/80">${av.desc}</div>
+        `;
+        btn.addEventListener('click', () => {
+          selectedAvatarId = av.id;
+          renderAvatars();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderSavedPlayersList() {
+      const section = document.getElementById('saved-players-section');
+      const list = document.getElementById('saved-players-list');
+      const map = getLocalPlayersMap();
+      const players = Object.entries(map).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
+
+      if (players.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      list.innerHTML = '';
+      players.forEach(([key, p]) => {
+        const av = AVATARS.find(a => a.id === p.hero) || AVATARS[0];
+        const wrap = document.createElement('div');
+        wrap.className = 'inline-flex items-center rounded-xl bg-stone-900/90 border border-amber-500/40 overflow-hidden';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-3 py-1.5 hover:bg-amber-500/20 text-xs font-bold text-amber-200 flex items-center gap-1.5 cursor-pointer transition';
+        const statusText = p.completed ? '🏆 Tamat' : `S${Math.min((p.currentIndex || 0) + 1, 60)}/60`;
+        btn.innerHTML = `<span>${av.icon}</span><span>${escapeHtml(p.name)}</span>${p.kelas ? `<span class="text-[10px] text-sky-300">(${escapeHtml(p.kelas)})</span>` : ''}<span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-800 text-amber-300">${statusText}</span>`;
+        btn.addEventListener('click', () => showWelcomeBack(p, 'Peranti Ini'));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.title = 'Padam rekod tempatan';
+        delBtn.className = 'px-2 py-1.5 text-stone-400 hover:text-rose-400 hover:bg-rose-950/60 text-xs font-bold cursor-pointer border-l border-stone-700';
+        delBtn.textContent = '✕';
+        delBtn.addEventListener('click', () => deleteLocalPlayer(key));
+
+        wrap.appendChild(btn);
+        wrap.appendChild(delBtn);
+        list.appendChild(wrap);
+      });
+    }
+
+    function showWelcomeBack(playerData, sourceLabel) {
+      pendingReturningPlayer = playerData;
+      const av = AVATARS.find(a => a.id === playerData.hero) || AVATARS[0];
+      const chamberNum = Math.min(Math.floor((playerData.currentIndex || 0) / 10) + 1, 6);
+
+      document.getElementById('wb-avatar').textContent = av.icon;
+      document.getElementById('wb-greeting').textContent = `Selamat kembali, ${playerData.name}!`;
+      document.getElementById('wb-source-note').textContent = `Rekod ditemui daripada: ${sourceLabel}`;
+      document.getElementById('wb-chamber').textContent = `Bilik ${chamberNum}`;
+      document.getElementById('wb-question').textContent = playerData.completed ? '60 / 60' : `${(playerData.currentIndex || 0) + 1} / 60`;
+      document.getElementById('wb-score').textContent = `${playerData.score || 0} ⭐`;
+
+      document.getElementById('login-form-area').classList.add('hidden');
+      document.getElementById('welcome-back-area').classList.remove('hidden');
+    }
+
+    async function handleLoginSubmit() {
+      const nameInput = document.getElementById('player-name-input');
+      const classInput = document.getElementById('player-class-input');
+      const err = document.getElementById('login-error');
+      const name = nameInput.value.trim();
+      const kelas = classInput.value.trim();
+
+      if (!name) {
+        err.classList.remove('hidden');
+        nameInput.focus();
+        return;
+      }
+      err.classList.add('hidden');
+
+      const key = normalizeKey(name);
+      const localMap = getLocalPlayersMap();
+      const localPlayer = localMap[key] || null;
+
+      // Check Google Sheets if connected
+      const btn = document.getElementById('btn-start-check');
+      btn.disabled = true;
+      btn.textContent = '⏳ Menyemak rekod...';
+
+      const cloudPlayer = await fetchCloudPlayer(name);
+
+      btn.disabled = false;
+      btn.textContent = '⚔️ Masuk ke Kubu Naga';
+
+      if (cloudPlayer && (!localPlayer || (cloudPlayer.updatedAt || 0) >= (localPlayer.updatedAt || 0))) {
+        if (kelas && !cloudPlayer.kelas) cloudPlayer.kelas = kelas;
+        showWelcomeBack(cloudPlayer, 'Google Sheets (Awan) ☁️');
+      } else if (localPlayer) {
+        if (kelas && !localPlayer.kelas) localPlayer.kelas = kelas;
+        showWelcomeBack(localPlayer, 'Peranti Ini 💾');
+      } else {
+        startNewAdventure(name, kelas, selectedAvatarId);
+      }
+    }
+
+    function startNewAdventure(name, kelas, hero) {
+      gameState = {
+        name, kelas: kelas || '', hero: hero || 'kesatria',
+        currentIndex: 0, hearts: 3, score: 0, streak: 0,
+        d20UsedInRoom: false, correctCount: 0, totalAnswered: 0, completed: false
+      };
+      saveProgress();
+      enterGameArena();
+    }
+
+    function resumeAdventure(p) {
+      gameState = {
+        name: p.name,
+        kelas: p.kelas || '',
+        hero: p.hero || 'kesatria',
+        currentIndex: Number(p.currentIndex || 0),
+        hearts: p.hearts > 0 ? Number(p.hearts) : 3,
+        score: Number(p.score || 0),
+        streak: Number(p.streak || 0),
+        d20UsedInRoom: !!p.d20UsedInRoom,
+        correctCount: Number(p.correctCount || 0),
+        totalAnswered: Number(p.totalAnswered || 0),
+        completed: !!p.completed
+      };
+      if (gameState.completed || gameState.currentIndex >= PERIBAHASA_LIST.length) {
+        showVictoryScreen();
+      } else {
+        enterGameArena();
+      }
+    }
+
+    function enterGameArena() {
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-victory').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+      document.getElementById('btn-map').classList.remove('hidden');
+      document.getElementById('btn-glossary').classList.remove('hidden');
+      document.getElementById('btn-logout').classList.remove('hidden');
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 8. GELANGGANG PERMAINAN & KUIS
+    // =========================================================================
+    function renderHUD() {
+      const av = AVATARS.find(a => a.id === gameState.hero) || AVATARS[0];
+      const chamberIdx = Math.min(Math.floor(gameState.currentIndex / 10), 5);
+      const chamber = CHAMBERS[chamberIdx];
+
+      document.getElementById('hud-avatar').textContent = av.icon;
+      document.getElementById('arena-player-avatar').textContent = av.icon;
+      document.getElementById('hud-name').textContent = gameState.name;
+
+      const kelasEl = document.getElementById('hud-kelas');
+      if (gameState.kelas) {
+        kelasEl.textContent = gameState.kelas;
+        kelasEl.classList.remove('hidden');
+      } else {
+        kelasEl.classList.add('hidden');
+      }
+
+      document.getElementById('hud-chamber-title').textContent = `${chamber.title} (${chamber.level})`;
+
+      // 3 Hearts
+      let heartsHtml = '';
+      for (let i = 0; i < 3; i++) {
+        heartsHtml += i < gameState.hearts ? '❤️' : '<span class="opacity-25">🖤</span>';
+      }
+      document.getElementById('hud-hearts').innerHTML = heartsHtml;
+      document.getElementById('hud-score').textContent = gameState.score;
+
+      // D20 Button (once per room)
+      const btnD20 = document.getElementById('btn-d20');
+      const d20Label = document.getElementById('d20-label');
+      if (!gameState.d20UsedInRoom && !questionAnswered) {
+        btnD20.disabled = false;
+        btnD20.className = 'relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-purple-300 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-xs sm:text-sm shadow-lg cursor-pointer transition hover:brightness-110';
+        d20Label.textContent = 'Dadu D20 (1x)';
+      } else {
+        btnD20.disabled = true;
+        btnD20.className = 'relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-purple-500/30 bg-purple-950/50 text-purple-300/60 font-bold text-xs sm:text-sm cursor-not-allowed opacity-65';
+        d20Label.textContent = gameState.d20UsedInRoom ? 'D20 Digunakan' : 'Dadu D20';
+      }
+
+      // Monster Proximity (3 hearts -> 5%, 2 hearts -> 19%, 1 heart -> 33%, 0 -> 44%)
+      document.getElementById('monster-name-label').textContent = chamber.monster;
+      document.getElementById('monster-svg-wrap').innerHTML = chamber.svg;
+      const dangerStep = 3 - gameState.hearts;
+      const leftPct = Math.min(5 + dangerStep * 14, 44);
+      document.getElementById('monster-container').style.left = `${leftPct}%`;
+
+      // Runes (0 to 10)
+      const qInChamber = gameState.currentIndex % 10;
+      document.getElementById('question-counter-label').textContent = `Soalan ${gameState.currentIndex + 1} / 60`;
+      document.getElementById('runes-count-label').textContent = qInChamber;
+      document.getElementById('door-lock-icon').textContent = qInChamber >= 9 ? '🔓' : '🔒';
+
+      const runesBar = document.getElementById('runes-bar');
+      runesBar.innerHTML = '';
+      for (let i = 0; i < 10; i++) {
+        const div = document.createElement('div');
+        const isLit = i < qInChamber;
+        div.className = `w-6 h-6 sm:w-7 sm:h-7 rounded-full border text-[11px] font-extrabold flex items-center justify-center transition-all ${
+          isLit ? 'rune-lit' : 'bg-stone-900 border-stone-700 text-stone-500'
+        }`;
+        div.textContent = isLit ? '✦' : (i + 1);
+        runesBar.appendChild(div);
+      }
+
+      // Streak badge
+      const streakBadge = document.getElementById('q-streak-badge');
+      if (gameState.streak >= 2) {
+        streakBadge.textContent = `🔥 Rentetan ${gameState.streak}x`;
+        streakBadge.classList.remove('hidden');
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+    }
+
+    function renderCurrentQuestion() {
+      questionAnswered = false;
+      currentQuestionObj = buildQuestion(gameState.currentIndex);
+      renderHUD();
+
+      document.getElementById('d20-hint-banner').classList.add('hidden');
+
+      const { item, mode, options } = currentQuestionObj;
+      const typeBadge = document.getElementById('q-type-badge');
+      const promptLabel = document.getElementById('q-prompt-label');
+      const qText = document.getElementById('question-text');
+
+      document.getElementById('q-level-badge').textContent = item.level;
+
+      if (mode === 'TEKA_PERIBAHASA') {
+        typeBadge.textContent = `Soalan #${item.id} • TEKA PERIBAHASA`;
+        promptLabel.textContent = 'Apakah peribahasa yang tepat bagi maksud ini?';
+        qText.textContent = `"${item.m}"`;
+      } else {
+        typeBadge.textContent = `Soalan #${item.id} • TEKA MAKSUD`;
+        promptLabel.textContent = 'Apakah maksud bagi peribahasa ini?';
+        qText.textContent = `"${item.p}"`;
+      }
+
+      document.getElementById('feedback-box').classList.add('hidden');
+
+      const optionsGrid = document.getElementById('options-grid');
+      optionsGrid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn w-full text-left p-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-3 cursor-pointer';
+        btn.innerHTML = `
+          <span class="w-8 h-8 shrink-0 rounded-lg bg-amber-900/15 border border-amber-900/30 flex items-center justify-center font-extrabold text-amber-950">${letters[idx]}</span>
+          <span class="leading-snug">${escapeHtml(optText)}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswer(idx));
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (questionAnswered) return;
+      questionAnswered = true;
+
+      const { item, answer } = currentQuestionObj;
+      const isCorrect = selectedIdx === answer;
+      gameState.totalAnswered += 1;
+
+      const buttons = document.querySelectorAll('#options-grid button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('cursor-pointer');
+        if (idx === answer) btn.classList.add('correct-choice');
+        else if (idx === selectedIdx && !isCorrect) btn.classList.add('wrong-choice');
+      });
+
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackMeaning = document.getElementById('feedback-meaning');
+      const monsterWrap = document.getElementById('monster-svg-wrap');
+      const arenaBox = document.getElementById('arena-box');
+
+      feedbackBox.classList.remove('hidden', 'bg-emerald-100', 'border-emerald-600', 'text-emerald-950', 'bg-rose-100', 'border-rose-600', 'text-rose-950');
+
+      if (isCorrect) {
+        playSound('correct');
+        gameState.correctCount += 1;
+        gameState.streak += 1;
+        const streakBonus = Math.min((gameState.streak - 1) * 20, 100);
+        const earned = 100 + streakBonus;
+        gameState.score += earned;
+
+        monsterWrap.classList.remove('animate-hit');
+        void monsterWrap.offsetWidth;
+        monsterWrap.classList.add('animate-hit');
+
+        feedbackBox.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950');
+        feedbackTitle.textContent = `✅ Tepat Sekali! (+${earned} Markah ⭐)`;
+        feedbackMeaning.innerHTML = `<strong>${escapeHtml(item.p)}</strong> bermaksud: <em>${escapeHtml(item.m)}</em>`;
+      } else {
+        playSound('wrong');
+        gameState.streak = 0;
+        gameState.hearts = Math.max(0, gameState.hearts - 1);
+
+        monsterWrap.classList.remove('animate-lunge');
+        arenaBox.classList.remove('shake-screen');
+        void monsterWrap.offsetWidth;
+        monsterWrap.classList.add('animate-lunge');
+        arenaBox.classList.add('shake-screen');
+
+        feedbackBox.classList.add('bg-rose-100', 'border-rose-600', 'text-rose-950');
+        feedbackTitle.textContent = '❌ Kurang Tepat! Raksasa semakin hampir! (-1 ❤️)';
+        feedbackMeaning.innerHTML = `Jawapan sebenar: <strong>${escapeHtml(item.p)}</strong> — <em>${escapeHtml(item.m)}</em>`;
+      }
+
+      renderHUD();
+      saveProgress();
+
+      if (gameState.hearts <= 0) {
+        setTimeout(() => {
+          document.getElementById('modal-eaten').classList.remove('hidden');
+        }, 650);
+      }
+    }
+
+    function advanceToNextQuestion() {
+      const prevChamber = Math.floor(gameState.currentIndex / 10);
+      gameState.currentIndex += 1;
+
+      if (gameState.currentIndex >= PERIBAHASA_LIST.length) {
+        gameState.completed = true;
+        gameState.score += 300;
+        saveProgress();
+        playSound('fanfare');
+        showVictoryScreen();
+        return;
+      }
+
+      const nextChamber = Math.floor(gameState.currentIndex / 10);
+      if (nextChamber > prevChamber) {
+        gameState.score += 200;
+        gameState.hearts = 3;
+        gameState.d20UsedInRoom = false;
+        saveProgress();
+        playSound('fanfare');
+
+        const cleared = CHAMBERS[prevChamber];
+        const upcoming = CHAMBERS[nextChamber];
+        document.getElementById('cc-title').textContent = `${cleared.title} Berjaya Dilepasi!`;
+        document.getElementById('cc-desc').textContent = `Anda berjaya melepaskan diri daripada ${cleared.monster}! Seterusnya: ${upcoming.title}.`;
+        document.getElementById('modal-chamber-clear').classList.remove('hidden');
+      } else {
+        saveProgress();
+        renderCurrentQuestion();
+      }
+    }
+
+    // =========================================================================
+    // 9. DADU SAKTI D20 (SEKALI SETIAP BILIK)
+    // 1–7: Tiada kesan / Amaran raksasa
+    // 8–14: Singkirkan 2 jawapan salah (50/50)
+    // 15–19: Petunjuk + Singkirkan 2 jawapan salah
+    // 20 (Kritikal!): +1 Nyawa (maks 3) & Singkirkan 2 jawapan salah!
+    // =========================================================================
+    function rollD20Dice() {
+      if (gameState.d20UsedInRoom || questionAnswered) return;
+      playSound('dice');
+      gameState.d20UsedInRoom = true;
+
+      const roll = Math.floor(Math.random() * 20) + 1;
+      const title = document.getElementById('d20-result-title');
+      const desc = document.getElementById('d20-result-desc');
+
+      const eliminateTwoWrong = () => {
+        const wrongIndices = [0, 1, 2, 3].filter(i => i !== currentQuestionObj.answer);
+        wrongIndices.sort(() => Math.random() - 0.5);
+        const toHide = wrongIndices.slice(0, 2);
+        document.querySelectorAll('#options-grid button').forEach((btn, idx) => {
+          if (toHide.includes(idx)) {
+            btn.disabled = true;
+            btn.classList.add('opacity-25', 'line-through');
+          }
+        });
+      };
+
+      if (roll === 20) {
+        eliminateTwoWrong();
+        gameState.hearts = Math.min(3, gameState.hearts + 1);
+        title.textContent = `Golekan D20: 20 — KRITIKAL! 🌟`;
+        desc.textContent = 'Kuasa luar biasa! Anda menerima +1 Nyawa (maks 3 ❤️) DAN 2 jawapan salah telah disingkirkan!';
+      } else if (roll >= 15) {
+        eliminateTwoWrong();
+        const ansText = currentQuestionObj.options[currentQuestionObj.answer];
+        const firstWord = ansText.split(' ')[0];
+        document.getElementById('d20-hint-text').textContent = `Jawapan bermula dengan perkataan "${firstWord}..."`;
+        document.getElementById('d20-hint-banner').classList.remove('hidden');
+        title.textContent = `Golekan D20: ${roll} — Petunjuk + 50/50! ✨`;
+        desc.textContent = '2 jawapan salah telah disingkirkan DAN petunjuk sihir telah dipaparkan!';
+      } else if (roll >= 8) {
+        eliminateTwoWrong();
+        title.textContent = `Golekan D20: ${roll} — Kuasa 50/50!`;
+        desc.textContent = 'Kuasa sihir telah menyingkirkan 2 jawapan yang salah untuk soalan ini!';
+      } else {
+        title.textContent = `Golekan D20: ${roll} — Amaran Raksasa! 👹`;
+        desc.textContent = 'Tiada kesan sihir kali ini! Raksasa mengaum dengan kuat—jawab dengan berhati-hati!';
+      }
+
+      renderHUD();
+      saveProgress();
+
+      const modal = document.getElementById('modal-d20');
+      const die = document.getElementById('d20-modal-die');
+      modal.classList.remove('hidden');
+      die.classList.remove('animate-dice');
+      void die.offsetWidth;
+      die.classList.add('animate-dice');
+    }
+
+    // =========================================================================
+    // 10. PAPAN PENDAHULU (LEADERBOARD)
+    // =========================================================================
+    async function openLeaderboardModal() {
+      document.getElementById('modal-leaderboard').classList.remove('hidden');
+      await fetchAndRenderLeaderboard();
+    }
+
+    async function fetchAndRenderLeaderboard() {
+      const container = document.getElementById('lb-container');
+      const statusText = document.getElementById('lb-status-text');
+      const gasUrl = getGasUrl();
+
+      container.innerHTML = '<p class="text-center text-amber-300 py-8 text-sm font-bold animate-pulse">⏳ Memuatkan Papan Pendahulu...</p>';
+
+      let list = [];
+      let isCloud = false;
+
+      if (gasUrl) {
+        try {
+          const res = await fetch(`${gasUrl}?action=leaderboard`);
+          const json = await res.json();
+          if (json && json.status === 'ok' && Array.isArray(json.leaderboard)) {
+            list = json.leaderboard;
+            isCloud = true;
+          }
+        } catch (err) {
+          console.warn('Gagal muat turun papan pendahulu awan:', err);
+        }
+      }
+
+      if (!isCloud) {
+        list = Object.values(getLocalPlayersMap());
+      }
+
+      list.sort((a, b) => (b.score || 0) - (a.score || 0) || (b.currentIndex || 0) - (a.currentIndex || 0));
+      leaderboardDataCache = list;
+
+      statusText.innerHTML = isCloud
+        ? '<span class="text-emerald-400">☁️ Data Langsung Google Sheets (Merentas Peranti)</span>'
+        : '<span class="text-amber-300">💾 Mod Tempatan (Peranti Ini Sahaja) — Sambungkan Google Sheets di Tetapan Guru untuk merentas peranti</span>';
+
+      // Populate class filter dropdown
+      const filterSelect = document.getElementById('lb-class-filter');
+      const prevVal = filterSelect.value;
+      const classes = [...new Set(list.map(p => (p.kelas || '').trim()).filter(Boolean))].sort();
+      filterSelect.innerHTML = '<option value="ALL">Semua Kelas</option>';
+      classes.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        filterSelect.appendChild(opt);
+      });
+      if (classes.includes(prevVal)) filterSelect.value = prevVal;
+
+      renderLeaderboardRows();
+    }
+
+    function renderLeaderboardRows() {
+      const container = document.getElementById('lb-container');
+      const selectedClass = document.getElementById('lb-class-filter').value;
+      const filtered = selectedClass === 'ALL'
+        ? leaderboardDataCache
+        : leaderboardDataCache.filter(p => (p.kelas || '').trim() === selectedClass);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="text-center text-stone-400 py-8 text-sm">Belum ada rekod pemain buat masa ini. Jadilah pengembara pertama!</p>';
+        return;
+      }
+
+      container.innerHTML = '';
+      const currentKey = gameState.name ? normalizeKey(gameState.name) : '';
+
+      filtered.forEach((p, idx) => {
+        const rank = idx + 1;
+        const av = AVATARS.find(a => a.id === p.hero) || AVATARS[0];
+        const isMe = currentKey && normalizeKey(p.name || '') === currentKey;
+        const acc = p.totalAnswered > 0 ? Math.round((p.correctCount / p.totalAnswered) * 100) : 0;
+        const progressNum = p.completed ? 60 : Math.min(Number(p.currentIndex || 0), 60);
+        const pct = Math.round((progressNum / 60) * 100);
+
+        let rankBadge = `<span class="w-8 h-8 rounded-full bg-stone-800 text-stone-300 font-extrabold text-xs flex items-center justify-center">#${rank}</span>`;
+        let rowBorder = 'border-stone-700/80 bg-stone-900/75';
+        if (rank === 1) {
+          rankBadge = `<span class="text-2xl">🥇</span>`;
+          rowBorder = 'border-yellow-400/70 bg-yellow-950/30';
+        } else if (rank === 2) {
+          rankBadge = `<span class="text-2xl">🥈</span>`;
+          rowBorder = 'border-slate-300/60 bg-slate-900/50';
+        } else if (rank === 3) {
+          rankBadge = `<span class="text-2xl">🥉</span>`;
+          rowBorder = 'border-amber-600/70 bg-amber-950/30';
+        }
+        if (isMe) {
+          rowBorder = 'border-sky-400 bg-sky-950/50 ring-1 ring-sky-400/60';
+        }
+
+        const row = document.createElement('div');
+        row.className = `p-3 rounded-2xl border-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 ${rowBorder}`;
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <div class="w-9 flex justify-center shrink-0">${rankBadge}</div>
+            <div class="text-2xl shrink-0">${av.icon}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-extrabold text-white text-sm sm:text-base truncate">${escapeHtml(p.name)}</span>
+                ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500 text-stone-950 font-extrabold">ANDA</span>' : ''}
+                ${p.kelas ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-stone-800 text-sky-300 font-bold">${escapeHtml(p.kelas)}</span>` : ''}
+              </div>
+              <div class="flex items-center gap-2 mt-1">
+                <div class="w-24 sm:w-32 h-2 rounded-full bg-stone-800 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-amber-400 to-emerald-400" style="width:${pct}%"></div>
+                </div>
+                <span class="text-[11px] font-bold ${p.completed ? 'text-emerald-400' : 'text-stone-400'}">
+                  ${p.completed ? 'Tamat ✅' : `${progressNum}/60`}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 shrink-0 ml-auto">
+            <div class="text-right">
+              <div class="text-[10px] text-stone-400 font-bold uppercase">Ketepatan</div>
+              <div class="text-xs sm:text-sm font-extrabold text-emerald-300">${acc}%</div>
+            </div>
+            <div class="text-right min-w-[70px]">
+              <div class="text-[10px] text-stone-400 font-bold uppercase">Markah</div>
+              <div class="text-base sm:text-lg font-black text-amber-400">${p.score || 0} ⭐</div>
+            </div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // 11. MODAL PETA, BUKU PERIBAHASA, TETAPAN GURU & KEMENANGAN
+    // =========================================================================
+    function openMapModal() {
+      const grid = document.getElementById('map-grid');
+      grid.innerHTML = '';
+      const currentChamberIdx = Math.min(Math.floor(gameState.currentIndex / 10), 5);
+
+      CHAMBERS.forEach((ch, idx) => {
+        const isCleared = gameState.completed || idx < currentChamberIdx;
+        const isCurrent = !gameState.completed && idx === currentChamberIdx;
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-2xl border-2 flex items-center gap-3 ${
+          isCleared ? 'bg-emerald-950/60 border-emerald-500/60' : isCurrent ? 'bg-amber-950/60 border-amber-400' : 'bg-stone-900/70 border-stone-700 opacity-65'
+        }`;
+        card.innerHTML = `
+          <div class="w-12 h-12 shrink-0">${ch.svg}</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-extrabold text-sm text-white truncate">${ch.title}</span>
+              <span>${isCleared ? '✅' : isCurrent ? '⚔️' : '🔒'}</span>
+            </div>
+            <div class="text-xs text-amber-300 font-bold">${ch.monster}</div>
+            <div class="text-[11px] text-stone-400">${ch.level} • Soalan ${idx * 10 + 1}–${(idx + 1) * 10}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      document.getElementById('modal-map').classList.remove('hidden');
+    }
+
+    function renderGlossaryList() {
+      const list = document.getElementById('glossary-list');
+      const q = document.getElementById('glossary-search').value.trim().toLowerCase();
+      const lvl = document.getElementById('glossary-filter').value;
+
+      const filtered = PERIBAHASA_LIST.filter(item => {
+        const matchLvl = lvl === 'all' || item.level === lvl;
+        const matchQ = !q || item.p.toLowerCase().includes(q) || item.m.toLowerCase().includes(q);
+        return matchLvl && matchQ;
+      });
+
+      list.innerHTML = '';
+      if (filtered.length === 0) {
+        list.innerHTML = '<p class="text-stone-400 text-sm text-center py-6">Tiada peribahasa sepadan.</p>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-xl bg-stone-900/90 border border-emerald-500/30';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-extrabold text-amber-300 text-sm sm:text-base">${item.id}. ${escapeHtml(item.p)}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-stone-800 text-emerald-300 font-bold">${item.level}</span>
+          </div>
+          <p class="text-stone-300 text-xs sm:text-sm">${escapeHtml(item.m)}</p>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function showVictoryScreen() {
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-victory').classList.remove('hidden');
+      document.getElementById('btn-map').classList.remove('hidden');
+      document.getElementById('btn-glossary').classList.remove('hidden');
+      document.getElementById('btn-logout').classList.remove('hidden');
+
+      const acc = gameState.totalAnswered > 0 ? Math.round((gameState.correctCount / gameState.totalAnswered) * 100) : 100;
+      const av = AVATARS.find(a => a.id === gameState.hero) || AVATARS[0];
+
+      document.getElementById('vic-accuracy').textContent = `${acc}%`;
+      document.getElementById('vic-score').textContent = `${gameState.score} ⭐`;
+      document.getElementById('vic-correct').textContent = `${gameState.correctCount}/60`;
+      document.getElementById('cert-name').textContent = gameState.name + (gameState.kelas ? ` (${gameState.kelas})` : '');
+      document.getElementById('cert-class').textContent = `Watak: ${av.icon} ${av.name}`;
+      document.getElementById('cert-date').textContent = `Tarikh: ${new Date().toLocaleDateString('ms-SG')}`;
+    }
+
+    function returnToLogin() {
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-victory').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+      document.getElementById('btn-map').classList.add('hidden');
+      document.getElementById('btn-glossary').classList.add('hidden');
+      document.getElementById('btn-logout').classList.add('hidden');
+
+      document.getElementById('login-form-area').classList.remove('hidden');
+      document.getElementById('welcome-back-area').classList.add('hidden');
+      document.getElementById('player-name-input').value = '';
+      renderSavedPlayersList();
+      updateSyncBadges();
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, '📋');
+      } catch {
+        showToast('Sila salin secara manual.', '⚠️');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 12. EVENT LISTENERS
+    // =========================================================================
+    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+    });
+
+    document.getElementById('btn-start-check').addEventListener('click', handleLoginSubmit);
+    document.getElementById('player-name-input').addEventListener('keydown', e => { if (e.key === 'Enter') handleLoginSubmit(); });
+    document.getElementById('btn-continue-game').addEventListener('click', () => { if (pendingReturningPlayer) resumeAdventure(pendingReturningPlayer); });
+    document.getElementById('btn-back-login').addEventListener('click', () => {
+      document.getElementById('welcome-back-area').classList.add('hidden');
+      document.getElementById('login-form-area').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-reset-prompt').addEventListener('click', () => document.getElementById('modal-confirm-reset').classList.remove('hidden'));
+    document.getElementById('btn-cancel-reset').addEventListener('click', () => document.getElementById('modal-confirm-reset').classList.add('hidden'));
+    document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+      document.getElementById('modal-confirm-reset').classList.add('hidden');
+      if (pendingReturningPlayer) {
+        startNewAdventure(pendingReturningPlayer.name, pendingReturningPlayer.kelas || '', pendingReturningPlayer.hero || selectedAvatarId);
+      }
+    });
+
+    document.getElementById('btn-next-question').addEventListener('click', advanceToNextQuestion);
+    document.getElementById('btn-d20').addEventListener('click', rollD20Dice);
+    document.getElementById('btn-close-d20').addEventListener('click', () => document.getElementById('modal-d20').classList.add('hidden'));
+
+    // Retry current room when eaten
+    document.getElementById('btn-retry-room').addEventListener('click', () => {
+      const roomStartIdx = Math.floor(gameState.currentIndex / 10) * 10;
+      gameState.currentIndex = roomStartIdx;
+      gameState.hearts = 3;
+      gameState.d20UsedInRoom = false;
+      saveProgress();
+      document.getElementById('modal-eaten').classList.add('hidden');
+      renderCurrentQuestion();
+    });
+
+    document.getElementById('btn-next-chamber').addEventListener('click', () => {
+      document.getElementById('modal-chamber-clear').classList.add('hidden');
+      renderCurrentQuestion();
+    });
+
+    // Map & Glossary
+    document.getElementById('btn-map').addEventListener('click', openMapModal);
+    document.getElementById('btn-close-map').addEventListener('click', () => document.getElementById('modal-map').classList.add('hidden'));
+
+    document.getElementById('btn-glossary').addEventListener('click', () => { renderGlossaryList(); document.getElementById('modal-glossary').classList.remove('hidden'); });
+    document.getElementById('btn-vic-glossary').addEventListener('click', () => { renderGlossaryList(); document.getElementById('modal-glossary').classList.remove('hidden'); });
+    document.getElementById('btn-close-glossary').addEventListener('click', () => document.getElementById('modal-glossary').classList.add('hidden'));
+    document.getElementById('glossary-search').addEventListener('input', renderGlossaryList);
+    document.getElementById('glossary-filter').addEventListener('change', renderGlossaryList);
+
+    // Leaderboard
+    document.getElementById('btn-leaderboard-top').addEventListener('click', openLeaderboardModal);
+    document.getElementById('btn-login-leaderboard').addEventListener('click', openLeaderboardModal);
+    document.getElementById('btn-vic-leaderboard').addEventListener('click', openLeaderboardModal);
+    document.getElementById('btn-close-lb').addEventListener('click', () => document.getElementById('modal-leaderboard').classList.add('hidden'));
+    document.getElementById('btn-refresh-lb').addEventListener('click', fetchAndRenderLeaderboard);
+    document.getElementById('lb-class-filter').addEventListener('change', renderLeaderboardRows);
+
+    // Teacher Setup Modal
+    function refreshTeacherModalStatus() {
+      const cfg = resolveGasConfig();
+      const el = document.getElementById('teacher-conn-source');
+      el.textContent = cfg.label;
+      el.className = cfg.source !== 'none'
+        ? 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300'
+        : 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-stone-800 text-amber-300';
+    }
+
+    document.getElementById('btn-teacher-setup').addEventListener('click', () => {
+      document.getElementById('gas-url-input').value = getGasUrl();
+      document.getElementById('codegs-textarea').value = CODE_GS_TEMPLATE;
+      document.getElementById('gas-test-result').classList.add('hidden');
+      refreshTeacherModalStatus();
+      document.getElementById('modal-teacher').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-teacher').addEventListener('click', () => document.getElementById('modal-teacher').classList.add('hidden'));
+
+    document.getElementById('btn-save-gas').addEventListener('click', () => {
+      const val = document.getElementById('gas-url-input').value.trim();
+      localStorage.setItem(STORAGE_KEY_GAS_URL, val);
+      updateSyncBadges();
+      refreshTeacherModalStatus();
+      showToast(val ? 'URL Google Apps Script disimpan!' : 'URL dikosongkan.', '💾');
+    });
+
+    document.getElementById('btn-test-gas').addEventListener('click', async () => {
+      const val = document.getElementById('gas-url-input').value.trim();
+      const resEl = document.getElementById('gas-test-result');
+      resEl.classList.remove('hidden');
+      if (!val || !val.startsWith('https://script.google.com')) {
+        resEl.className = 'text-xs font-bold text-rose-400 mt-1';
+        resEl.textContent = '❌ Sila masukkan URL Web App Google Apps Script yang sah dahulu.';
+        return;
+      }
+      resEl.className = 'text-xs font-bold text-amber-300 mt-1';
+      resEl.textContent = '⏳ Menguji sambungan ke Google Sheets...';
+      try {
+        const res = await fetch(`${val}?action=leaderboard`);
+        const json = await res.json();
+        if (json && json.status === 'ok') {
+          resEl.className = 'text-xs font-bold text-emerald-400 mt-1';
+          resEl.textContent = `✅ Sambungan berjaya! (${json.leaderboard.length} rekod pemain ditemui)`;
+        } else {
+          throw new Error('Respon tidak sah');
+        }
+      } catch (err) {
+        resEl.className = 'text-xs font-bold text-rose-400 mt-1';
+        resEl.textContent = '❌ Sambungan gagal. Pastikan Web App ditetapkan kepada "Anyone".';
+      }
+    });
+
+    document.getElementById('btn-copy-share-link').addEventListener('click', () => {
+      const val = document.getElementById('gas-url-input').value.trim();
+      if (!val) {
+        showToast('Sila masukkan URL Google Apps Script dahulu.', '⚠️');
+        return;
+      }
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?api=${encodeURIComponent(val)}`;
+      copyTextFallback(shareUrl, 'Pautan murid (?api=...) disalin!');
+    });
+
+    document.getElementById('btn-copy-codegs').addEventListener('click', () => {
+      copyTextFallback(CODE_GS_TEMPLATE, 'Kod Code.gs telah disalin!');
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', returnToLogin);
+    document.getElementById('btn-print-cert').addEventListener('click', () => window.print());
+    document.getElementById('btn-play-again').addEventListener('click', () => {
+      startNewAdventure(gameState.name, gameState.kelas, gameState.hero);
+    });
+
+    // Boot
+    window.onload = function () {
+      renderAvatars();
+      renderSavedPlayersList();
+      updateSyncBadges();
+    };
+  </script>
+</body>
+</html>
